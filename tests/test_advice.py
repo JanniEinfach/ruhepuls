@@ -1,6 +1,7 @@
 """Detection, health checks and recommendations on PCs we do not own."""
 
 import unittest
+from datetime import UTC, datetime, timedelta
 from unittest import mock
 
 from helpers import FakeRegistry, pc
@@ -37,6 +38,21 @@ class ProfileTest(unittest.TestCase):
         self.assertEqual((intel["rated"], intel["rated_source"], intel["channels"]), (6000, "part", 2))
         self.assertEqual(pc("office_laptop")["ram"]["channels"], 1)
         self.assertEqual(pc("virtual_machine")["ram"], {"bytes": 4294967296, "modules": []})
+
+    def test_support_depends_on_the_edition(self):
+        for edition, caption, build, end in (
+            ("Professional", "Microsoft Windows 11 Pro", 26200, "2027-10-12"),
+            ("ProfessionalEducation", "Microsoft Windows 11 Pro Education", 26200, "2027-10-12"),
+            ("Enterprise", "Microsoft Windows 11 Enterprise", 26200, "2028-10-10"),
+            ("Education", "Microsoft Windows 11 Education", 26300, "2029-10-09"),
+            ("ServerRdsh", "Microsoft Windows 11 Enterprise multi-session", 26100, "2027-10-12"),
+            ("EnterpriseS", "Microsoft Windows 11 Enterprise LTSC", 26100, None),
+            ("IoTEnterpriseS", "Microsoft Windows 10 IoT Enterprise LTSC", 19045, None),
+            ("ServerDatacenter", "Microsoft Windows Server 2025 Datacenter", 26100, None),
+        ):
+            with self.subTest(edition=edition):
+                system = {"caption": caption, "build": build, "edition": edition, "release": "x", "boot": None}
+                self.assertEqual(profile.build({"os": system})["os"]["support_end"], end)
 
     def test_part_numbers(self):
         for part, speed in (
@@ -136,6 +152,29 @@ class HealthTest(unittest.TestCase):
         self.assertEqual(found["events-bluescreen"][0], "problem")
         self.assertNotIn("events-sudden_off", found)
         self.assertEqual(states(pc("amd_gamer"))["stability"], ("good", "events-none"))
+
+
+class NewFindingsTest(unittest.TestCase):
+    def test_old_updates(self):
+        today = datetime.now(UTC).date()
+        for days, expected in ((5, False), (41, False), (42, True), (200, True)):
+            latest = (today - timedelta(days=days)).isoformat()
+            found = states(pc("amd_gamer", updates={"reboot": False, "latest": latest}))
+            self.assertEqual("updates" in found, expected, days)
+
+    def test_names_and_memory(self):
+        system = {**pc("amd_gamer")["os"], "caption": "Microsoft Windows Server 2022 Datacenter", "release": "21H2"}
+        (row,) = [row for row in health.run(pc("amd_gamer", os=system)) if row["id"] == "windows"]
+        self.assertEqual(row["facts"]["name"], "Windows Server 2022 Datacenter 21H2")
+        unknown = {"slots": 1, "modules": [{"bytes": 2**34, "type": 2}]}
+        self.assertEqual(states(pc("amd_gamer", ram=unknown))["memory"], ("good", "memory-size"))
+        soldered = {"slots": 1, "modules": [{"bytes": 2**34, "type": 35, "running_mts": 6400}]}
+        self.assertEqual(states(pc("amd_gamer", ram=soldered))["memory"], ("good", "memory-soldered"))
+
+    def test_missing_readings_are_named(self):
+        reasons = {reason for state, reason in states(pc("nothing")).values() if state == "unknown"}
+        self.assertIn("unreadable-windows", reasons)
+        self.assertNotIn("unreadable", reasons)
 
 
 class CatalogTest(unittest.TestCase):
@@ -244,6 +283,15 @@ class DefaultsTest(unittest.TestCase):
         )
         self.assertNotIn("default-cpu-mitigations", harmless)
 
+    def test_virtual_machines_have_no_hardware_to_tune(self):
+        card = pc("amd_gamer")["adapters"]
+        device = {"id": "X", "name": "x", "kind": "net", "switches": [{"id": "X", "enabled": True}], "attached": []}
+        guest = {**pc("virtual_machine"), "adapters": card, "power": pc("amd_gamer")["power"], "form": "desktop"}
+        found = " ".join(advice(guest, switches=[device]))
+        for name in ("nic-", "device-power", "plan-", "usb-suspend", "link-power", "fast-startup"):
+            self.assertNotIn(name, found)
+        self.assertIn("game-mode", found)
+
     def test_server_editions_start_other_services(self):
         values = {("HKLM", r"SYSTEM\CurrentControlSet\Services\WSearch", "Start"): registry.dword(4)}
         self.assertIn("default-search-index", advice(pc("amd_gamer"), values=values))
@@ -279,6 +327,17 @@ class DefaultsTest(unittest.TestCase):
 
 
 class StartupTest(unittest.TestCase):
+    def test_security_programs_are_recognised_by_whole_names(self):
+        for command, expected in (
+            (r"C:\Windows\System32\OneDriveSetup.exe /thfirstsetup", False),  # contains "eSet"
+            (r"C:\Games\Savage\game.exe", False),  # contains "avag"
+            (r"C:\Program Files\ESET\ESET Security\egui.exe", True),
+            (r"C:\Program Files\AVG\Antivirus\AVGUI.exe", True),
+            (r"C:\Windows\System32\SecurityHealthSystray.exe", True),
+        ):
+            with self.subTest(command=command):
+                self.assertEqual(bool(devices.PROTECTION.search(command)), expected)
+
     def items(self, state):
         with (
             mock.patch.object(

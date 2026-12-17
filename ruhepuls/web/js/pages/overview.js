@@ -10,7 +10,7 @@ import { ago, as, t } from "../text.js";
 
 const MOST = 4;
 const SYMBOLS = { good: "check", attention: "warn", problem: "stop", unknown: "help" };
-const PLACES = { storage: "#/storage", hardware: "#/hardware", graphics: "#/graphics", optimize: "#/optimize", network: "#/network" };
+const PLACES = { storage: "#/storage", hardware: "#/hardware", graphics: "#/graphics", optimize: "#/optimize", network: "#/network", care: "#/optimize/care" };
 
 let shownPulse = 0; // the line only draws itself in once per measurement
 

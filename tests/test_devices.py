@@ -24,6 +24,10 @@ class FakeTree:
         8: ("USB\\VID_1462&PID_7C56\\A0", 2, "Lights", "", "HIDClass"),
         9: ("ROOT\\NET\\0000", None, "", "Tunnel", "Net"),
         10: ("PCI\\VEN_10EC\\1", None, "Ethernet Controller", "Example GbE", "Net"),
+        11: ("VMBUS\\{F912}\\1", None, "", "Virtual Input", "HIDClass"),
+        12: ("HID\\VIRTUAL\\1", 11, "", "", "Mouse"),
+        13: ("BTHLEDEVICE\\{1812}\\1", None, "", "Example Mouse", "HIDClass"),
+        14: ("HID\\{1812}\\1", 13, "", "", "Mouse"),
     }
 
     def find(self, instance):
@@ -57,6 +61,8 @@ class DeviceTreeTest(unittest.TestCase):
             switch(8, "USB Input Device", "HIDClass"),
             switch(9, "Tunnel", "Net"),
             switch(10, "Example GbE", "Net"),
+            switch(11, "Virtual Input", "HIDClass"),
+            switch(13, "Example Mouse", "HIDClass"),
             {"id": "gone_0", "name": "Unplugged", "class": "USB", "enabled": True},
         ]
         self.devices = {row["name"]: row for row in device_tree.devices(switches, FakeTree())}
@@ -66,7 +72,7 @@ class DeviceTreeTest(unittest.TestCase):
         self.assertEqual(self.devices["Example Keyboard"]["kind"], "input")
 
     def test_only_devices_that_can_drop_out(self):
-        self.assertEqual(sorted(self.devices), ["Example GbE", "Example Keyboard", "USB2.0 Hub"])
+        self.assertEqual(sorted(self.devices), ["Example GbE", "Example Keyboard", "Example Mouse", "USB2.0 Hub"])
 
     def test_hub_knows_what_hangs_on_it(self):
         self.assertEqual(self.devices["USB2.0 Hub"]["attached"], ["Example Keyboard"])

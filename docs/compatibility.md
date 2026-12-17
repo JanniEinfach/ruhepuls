@@ -14,12 +14,15 @@ Ruhepuls is young. This table says honestly what was tried where.
 | PC | How |
 | --- | --- |
 | Windows 11 25H2, AMD Ryzen 7 (AM4), NVIDIA RTX 30, DDR4, Ethernet, two displays, VPN | real PC: detection, measurements, window, command line, installer |
+| Windows 11 Enterprise 25H2 on ARM64 (virtual machine) | every change: tests, installer, detection, command line |
+| Windows Server 2022 (virtual machine) | every change: tests, installer, detection, command line |
+| Windows Server 2025 (virtual machine) | every change: tests, window |
 | Intel hybrid processor, RTX 40, DDR5 | invented data in the automatic tests |
 | Ryzen X3D with two dies | invented data |
 | Office laptop, Intel graphics, Wi-Fi, one memory channel | invented data |
 | Virtual machine without graphics driver | invented data |
 | PC on which Windows reveals nothing | invented data |
-| Windows 10, ARM64, AMD and Intel graphics cards | **not tried yet** |
+| Windows 10, AMD and Intel graphics cards, real laptops | **not tried yet** |
 
 Reports from other PCs are welcome: *My PC* → *Copy report* contains no names, paths or serial numbers.
 
@@ -47,8 +50,9 @@ memory modules, firmware settings of the mainboard.
 
 ## Support of Windows versions
 
-The health check knows the end of support for Home and Pro as published by Microsoft in December 2026.
-Enterprise and Education have other dates and are shown as "unknown version".
+The health check knows the end of support for Home, Pro, Enterprise and Education as published by
+Microsoft in December 2026. LTSC editions and Windows Server have other dates and are shown as "unknown
+version".
 
 ## Modified editions of Windows
 

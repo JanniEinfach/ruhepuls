@@ -105,8 +105,8 @@ How changes are made, what has been tested and what has not: [Risk and rollback]
 
 ## State
 
-Version 0.1.0, the first one. Detection is tested with invented PCs of many kinds, but has only run on
-one real PC so far. [What was tried where](docs/compatibility.md#what-has-been-tried)
+Version 0.1.0, the first one. Besides the tests with invented PCs of many kinds, it has run on one real PC
+and on virtual machines with Windows 11 on ARM and Windows Server. [What was tried where](docs/compatibility.md#what-has-been-tried)
 
 ## License
 

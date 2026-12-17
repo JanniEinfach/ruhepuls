@@ -96,8 +96,8 @@ Wie Änderungen ablaufen, was getestet ist und was nicht: [Risiko und Rückweg](
 
 ## Stand
 
-Version 0.1.0, die erste. Die Erkennung ist mit erfundenen PCs vieler Arten getestet, lief bisher aber
-erst auf einem echten PC. [Was wo ausprobiert wurde](docs/compatibility.md#what-has-been-tried)
+Version 0.1.0, die erste. Neben den Tests mit erfundenen PCs vieler Arten lief sie auf einem echten PC und in
+virtuellen Maschinen mit Windows 11 auf ARM und Windows Server. [Was wo ausprobiert wurde](docs/compatibility.md#what-has-been-tried)
 
 ## Lizenz
 

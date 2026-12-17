@@ -11,15 +11,20 @@ from datetime import UTC, date, datetime
 from typing import Any
 
 WIN11_BUILD = 22000
-# End of monthly updates for Home and Pro, from Microsoft's lifecycle pages (read 2026-12-16).
+# End of monthly updates from Microsoft's release information and lifecycle pages (read 2026-12-17):
+# first Home and Pro, then Enterprise and Education
 SUPPORT_END = {
-    19045: "2025-10-14",
-    22000: "2023-10-10",
-    22621: "2024-10-08",
-    22631: "2025-11-11",
-    26100: "2026-10-13",
-    26200: "2027-10-12",
+    19045: ("2025-10-14", "2025-10-14"),
+    22000: ("2023-10-10", "2024-10-08"),
+    22621: ("2024-10-08", "2025-10-14"),
+    22631: ("2025-11-11", "2026-11-10"),
+    26100: ("2026-10-13", "2027-10-12"),
+    26200: ("2027-10-12", "2028-10-10"),
+    26300: ("2028-10-10", "2029-10-09"),
+    28000: ("2028-03-14", "2029-03-13"),
 }
+BUSINESS = re.compile(r"^(IoT)?Enterprise|^Education|^ServerRdsh")
+OTHER_DATES = re.compile(r"Enterprise(S|SN|SEval)$|^Server(?!Rdsh)")  # LTSC and Windows Server
 LAPTOP_CHASSIS = {8, 9, 10, 14, 30, 31, 32}
 DESKTOP_CHASSIS = {3, 4, 5, 6, 7, 13, 15, 16, 24, 35, 36}
 VIRTUAL = re.compile(r"virtual machine|vmware|virtualbox|innotek|qemu|kvm|parallels|xen|bochs", re.I)
@@ -90,13 +95,15 @@ def _os(block: dict[str, Any] | None) -> dict[str, Any] | None:
     if not block:
         return None
     build_number = block.get("build") or 0
-    home = not re.search("Enterprise|Education|Server|IoT", str(block.get("edition")))
-    end = SUPPORT_END.get(build_number) if home else None
+    edition = str(block.get("edition"))
+    dates = SUPPORT_END.get(build_number)
+    end = dates[bool(BUSINESS.search(edition))] if dates and not OTHER_DATES.search(edition) else None
     boot = block.get("boot")
+    server = "Server" in str(block.get("caption"))
     return {
         **block,
-        "win11": build_number >= WIN11_BUILD,
-        "server": "Server" in str(block.get("caption")),
+        "win11": build_number >= WIN11_BUILD and not server,
+        "server": server,
         "support_end": end,
         "supported": None if end is None else date.fromisoformat(end) >= datetime.now(UTC).date(),
         "uptime_days": _days_since(boot),

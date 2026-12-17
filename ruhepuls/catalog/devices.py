@@ -39,8 +39,8 @@ RUN32 = r"Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run"
 APPROVED = r"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved"
 ON, OFF = "020000000000000000000000", "030000000000000000000000"
 PROTECTION = re.compile(
-    r"SecurityHealth|defender|malwarebytes|avast|avg|kaspersky|bitdefender|eset|norton|mcafee"
-    r"|sophos|vgtray|vanguard",
+    r"SecurityHealth|defender|malwarebytes|avast|kaspersky|bitdefender|norton|mcafee|sophos"
+    r"|vgtray|vanguard|\bavg|\beset\b|\begui\b",  # short names only as whole words: OneDriveSetup
     re.IGNORECASE,
 )
 

@@ -15,5 +15,5 @@ How to run, test and build: [development](docs/development.md)
 
 By contributing you agree that your work is published under the [MIT license](LICENSE) of this project.
 
-Reports from other PCs help a lot, especially with Windows 10, ARM64, AMD and Intel graphics. Use
+Reports from other PCs help a lot, especially with Windows 10, laptops, AMD and Intel graphics. Use
 *My PC* → *Copy report* and read it before you post it.

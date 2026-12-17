@@ -113,7 +113,8 @@ def _kind(tree: Tree, node: int, switch: dict[str, Any]) -> str | None:
         return "net" if instance.startswith(("PCI\\", "USB\\")) else None
     if device_class == "USB":
         return "usb" if "hub" in switch["name"].lower() else None
-    if device_class in ("HIDClass", "Mouse", "Keyboard") and _is_input(tree, node, 3):
+    real = instance.startswith(("USB\\", "BTH"))  # virtual machines have virtual mice
+    if device_class in ("HIDClass", "Mouse", "Keyboard") and real and _is_input(tree, node, 3):
         return "input"
     return None
 

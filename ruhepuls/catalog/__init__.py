@@ -32,11 +32,11 @@ OTHER_KINDS = {"nic", "device-power", "tcp-window", "power-scheme", "power-value
 
 def build(profile: dict[str, Any], goal: Goal, switches: list[dict[str, Any]] | None = None) -> list[Setting]:
     """All settings that make sense to show on this PC."""
+    hardware = [] if profile["virtual"] else [*devices.network(profile, goal), *devices.device_power(switches or [])]
     return [
         *windows.settings(profile, goal),
-        *devices.network(profile, goal),
+        *hardware,  # a virtual machine has no cards and switches of its own
         *defaults.settings(profile, goal),
-        *devices.device_power(switches or []),
         *devices.startup(),
     ]
 

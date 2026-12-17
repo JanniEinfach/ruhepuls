@@ -33,8 +33,9 @@ def settings(profile: dict[str, Any], goal: Goal) -> Iterator[Setting]:
     yield _pointer(goal)
     yield from _refresh_rates(profile, goal)
     yield from _gpu_scheduling(profile, goal)
-    yield from _power(profile, goal)
-    yield _fast_startup(profile)
+    if not profile["virtual"]:  # the host decides about power
+        yield from _power(profile, goal)
+        yield _fast_startup(profile)
     yield from _delivery(profile)
     yield from _transparency(profile)
 

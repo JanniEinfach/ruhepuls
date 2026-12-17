@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Iterator
+from datetime import UTC, date, datetime
 from typing import Any
 
 GOOD, ATTENTION, PROBLEM, UNKNOWN = "good", "attention", "problem", "unknown"
@@ -18,6 +19,7 @@ INTEL_AFFECTED = re.compile(r"i[579]-1[34]\d{3}(K|KF|KS|F)?\b")
 JEDEC_TOP = {"DDR4": 2666, "DDR5": 5600}
 ZEN_SWEET_SPOT = {"DDR4": 3600, "DDR5": 6000}
 REBAR_SERIES = 30
+OLD_UPDATE_DAYS = 42  # updates come every four to five weeks, a few days of delay are normal
 
 Profile = dict[str, Any]
 
@@ -37,17 +39,27 @@ def run(profile: Profile) -> list[dict[str, Any]]:
 def _windows(profile: Profile) -> Iterator[dict[str, Any]]:
     os = profile["os"]
     if not os:
-        yield check("windows", UNKNOWN, "unreadable")
+        yield check("windows", UNKNOWN, "unreadable-windows")
         return
-    name = f"{'Windows 11' if os['win11'] else 'Windows 10'} {os.get('release') or ''}".strip()
+    plain = "Windows 11" if os["win11"] else "Windows 10"
+    name = str(os.get("caption")).replace("Microsoft ", "") if os["server"] else plain
+    name = f"{name} {os.get('release') or ''}".strip()
     if os["supported"] is False:
         yield check("windows", PROBLEM, "windows-ended", name=name, end=os["support_end"])
     elif os["supported"] is None:
         yield check("windows", UNKNOWN, "windows-unlisted", name=name, build=os.get("build"))
     else:
         yield check("windows", GOOD, "windows-supported", name=name, end=os["support_end"])
-    if (profile["updates"] or {}).get("reboot"):
+    updates = profile["updates"] or {}
+    if updates.get("reboot"):
         yield check("reboot", ATTENTION, "reboot-pending")
+    latest = updates.get("latest")
+    if latest and os["supported"] is not False and _days_since(latest) >= OLD_UPDATE_DAYS:
+        yield check("updates", ATTENTION, "updates-old", "care", date=latest)
+
+
+def _days_since(day: str) -> int:
+    return (datetime.now(UTC).date() - date.fromisoformat(day)).days
 
 
 def _space(profile: Profile) -> Iterator[dict[str, Any]]:
@@ -76,7 +88,7 @@ def _disks(profile: Profile) -> Iterator[dict[str, Any]]:
 def _crashes(profile: Profile) -> Iterator[dict[str, Any]]:
     events = profile["events"]
     if not events:
-        yield check("stability", UNKNOWN, "unreadable")
+        yield check("stability", UNKNOWN, "unreadable-events")
         return
     since = events.get("since")
 
@@ -116,11 +128,11 @@ def _processor(profile: Profile) -> Iterator[dict[str, Any]]:
 def _memory(profile: Profile) -> Iterator[dict[str, Any]]:
     ram = profile["ram"]
     if not ram or not ram["modules"]:
-        yield check("memory", UNKNOWN, "unreadable")
+        yield check("memory", UNKNOWN, "unreadable-memory")
         return
     facts = {name: ram.get(name) for name in ("bytes", "type", "running", "rated", "channels")}
     if ram["soldered"] or not ram["running"]:
-        yield check("memory", GOOD, "memory-size", "hardware", **facts)
+        yield check("memory", GOOD, "memory-soldered" if ram["soldered"] else "memory-size", "hardware", **facts)
         return
     yield _memory_speed(profile, ram, facts)
     if ram["channels"] == 1:
@@ -142,7 +154,7 @@ def _memory_speed(profile: Profile, ram: dict[str, Any], facts: dict[str, Any]) 
 def _graphics(profile: Profile) -> Iterator[dict[str, Any]]:
     gpu = profile["gpu"]
     if not gpu:
-        yield check("graphics", UNKNOWN, "unreadable")
+        yield check("graphics", UNKNOWN, "unreadable-graphics")
         return
     facts = {"name": gpu["name"], "driver": gpu["driver_shown"], "date": gpu.get("driver_date")}
     if gpu["kind"] == "basic" and not profile["virtual"]:
@@ -158,6 +170,8 @@ def _graphics(profile: Profile) -> Iterator[dict[str, Any]]:
 
 
 def _screens(profile: Profile) -> Iterator[dict[str, Any]]:
+    if profile["virtual"]:
+        return
     slow = [screen for screen in profile["screens"] if screen["max_hz"] - screen["hz"] > 1]
     for screen in slow:
         facts = {"name": screen["name"], "hz": screen["hz"], "max": screen["max_hz"]}
@@ -170,7 +184,7 @@ def _screens(profile: Profile) -> Iterator[dict[str, Any]]:
 def _line(profile: Profile) -> Iterator[dict[str, Any]]:
     adapters, uplink = profile["adapters"], profile["uplink"]
     if adapters is None:
-        yield check("network", UNKNOWN, "unreadable")
+        yield check("network", UNKNOWN, "unreadable-network")
         return
     for card in adapters:
         slow = card["kind"] == "ethernet" and card["up"] and card["max_bps"] and card["bps"] * 5 < card["max_bps"]
@@ -186,7 +200,7 @@ def _line(profile: Profile) -> Iterator[dict[str, Any]]:
 def _protection(profile: Profile) -> Iterator[dict[str, Any]]:
     security = profile["security"]
     if not security:
-        yield check("protection", UNKNOWN, "unreadable")
+        yield check("protection", UNKNOWN, "unreadable-protection")
         return
     active = [entry["name"] for entry in security.get("antivirus") or [] if entry["active"]]
     if active:
