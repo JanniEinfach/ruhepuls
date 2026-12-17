@@ -34,6 +34,9 @@ class BuildTest(Folder):
     def test_same_files_give_the_same_zip(self):
         first, second = (build.build("owner/name", self.root / name) for name in ("one", "two"))
         self.assertEqual(first, second)
+        with zipfile.ZipFile(self.root / "one" / f"ruhepuls-{VERSION}.zip") as archive:
+            traits = {(entry.compress_type, entry.date_time, entry.create_system) for entry in archive.infolist()}
+        self.assertEqual(traits, {(zipfile.ZIP_STORED, build.EPOCH, 0)})  # nothing depends on the PC
 
     def test_zip_holds_the_program_and_nothing_private(self):
         build.build("owner/name", self.root / "dist")

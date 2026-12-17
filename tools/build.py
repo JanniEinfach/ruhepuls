@@ -3,7 +3,8 @@
     python tools/build.py --repository OWNER/NAME
 
 The result lies in `dist`. The zip is the same byte for byte wherever it is built from the same
-files, so anybody can check a release.
+files, so anybody can check a release. That is why it is not compressed: every version of Python
+compresses a little differently, and half a megabyte is not worth it.
 """
 
 from __future__ import annotations
@@ -48,10 +49,10 @@ def script(name: str, values: dict[str, str] | None = None) -> bytes:
 
 def pack(files: dict[str, bytes], target: Path) -> str:
     """Writes the zip and returns its SHA-256."""
-    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_STORED) as archive:
         for name in sorted(files):
             entry = zipfile.ZipInfo(name, EPOCH)
-            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.create_system = 0  # otherwise it depends on where the zip is made
             entry.external_attr = 0o644 << 16
             archive.writestr(entry, files[name])
     return hashlib.sha256(target.read_bytes()).hexdigest()

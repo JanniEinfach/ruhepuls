@@ -56,8 +56,10 @@ python tools/build.py --repository OWNER/NAME
 ```
 
 `dist` then holds the zip, the installer with the checksum inside and `SHA256SUMS`. The same files give
-the same zip on every PC. Releases are built by the workflow in `.github/workflows/release.yml`, never
-by hand, and come with an attestation:
+the same zip on every PC: check out a tag, build it and compare the checksums with those of the release.
+
+Releases are built by the workflow in `.github/workflows/release.yml`, never by hand, and come with an
+attestation:
 
 ```powershell
 gh attestation verify ruhepuls-0.1.0.zip --repo OWNER/NAME
