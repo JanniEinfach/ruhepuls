@@ -1,0 +1,635 @@
+/* Building blocks used on several pages. */
+
+/* ------------------------------------------------------------------ buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.375rem;
+  padding: 0.3125rem 0.9375rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: 400 1rem/1.25 var(--din);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--quick),
+    border-color var(--quick);
+}
+
+.button:hover {
+  border-color: var(--muted);
+  background: var(--panel);
+}
+
+.button:active {
+  background: var(--line);
+}
+
+.button.main {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.button.main:hover {
+  border-color: #7bd9ff;
+  background: #7bd9ff;
+}
+
+.button.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.button.danger:hover,
+.button.danger.armed {
+  background: var(--danger);
+  color: var(--sunken);
+}
+
+.button:disabled {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--muted);
+  cursor: default;
+}
+
+.word {
+  padding: 0.125rem 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--step--1);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.word:hover {
+  color: var(--text);
+  text-decoration-color: currentcolor;
+}
+
+.word:disabled {
+  color: var(--muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+/* ------------------------------------------------------------------ badges */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 0.0625rem 0.5rem 0.0625rem 0.375rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 1rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+  white-space: nowrap;
+}
+
+.badge .icon {
+  width: 1em;
+  height: 1em;
+  stroke-width: 2;
+}
+
+.badge.ok {
+  border-color: transparent;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.badge.caution {
+  border-color: transparent;
+  background: var(--caution-soft);
+  color: var(--caution);
+}
+
+.badge.danger {
+  border-color: transparent;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.badge.accent {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+/* ------------------------------------------------------------------ sections and rows */
+
+.section {
+  margin-bottom: 2.75rem;
+}
+
+.section > h2,
+.section-head {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+.section-head p {
+  color: var(--muted);
+}
+
+.lead {
+  max-width: 44rem;
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.rows + .lead {
+  margin-top: 1.5rem;
+}
+
+.rows > li {
+  border-bottom: 1px solid var(--line);
+}
+
+.setting {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  gap: 0 1rem;
+  align-items: start;
+  padding-block: 1rem;
+}
+
+.setting.plain {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.setting-text {
+  max-width: 46rem;
+}
+
+.setting-text > p {
+  margin-top: 0.1875rem;
+  color: var(--muted);
+}
+
+.setting .badges {
+  margin-top: 0.5rem;
+}
+
+.setting details {
+  margin-top: 0.5rem;
+}
+
+.setting .place-text {
+  overflow-wrap: anywhere;
+  font-size: var(--step--1);
+}
+
+.setting summary {
+  width: fit-content;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.setting summary:hover {
+  color: var(--text);
+}
+
+.setting-more {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.625rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line);
+}
+
+.setting-more dt {
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.links {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.links .word {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+input[type="checkbox"] {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.125rem 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+input[type="checkbox"]:disabled {
+  cursor: default;
+}
+
+select,
+input[type="text"],
+input[type="search"],
+input[type="number"] {
+  min-height: 2.375rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--sunken);
+}
+
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.tools label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.tools input[type="checkbox"] {
+  margin: 0;
+}
+
+.fold-away > summary {
+  padding-block: 0.625rem;
+  color: var(--muted);
+}
+
+.fold-away > summary:hover {
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------------ findings */
+
+.finding {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  gap: 0 0.75rem;
+  align-items: start;
+  padding-block: 0.8125rem;
+}
+
+.finding > .icon {
+  margin-top: 0.125rem;
+}
+
+.finding.good > .icon {
+  color: var(--ok);
+}
+
+.finding.attention > .icon {
+  color: var(--caution);
+}
+
+.finding.problem > .icon {
+  color: var(--danger);
+}
+
+.finding.unknown > .icon {
+  color: var(--muted);
+}
+
+.finding h3 {
+  font-size: 1.0625rem;
+}
+
+.finding p {
+  max-width: 44rem;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------ facts */
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr);
+  gap: 0.3125rem 1.25rem;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------ progress, empty and error states */
+
+.progress {
+  display: grid;
+  gap: 0.375rem;
+  max-width: 30rem;
+}
+
+.progress-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.track {
+  height: 0.25rem;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  transition: transform var(--calm) linear;
+}
+
+.track.open i {
+  width: 30%;
+  animation: wander 1.6s ease-in-out infinite alternate;
+  transform: none;
+}
+
+@keyframes wander {
+  to {
+    transform: translateX(233%);
+  }
+}
+
+.state {
+  max-width: 34rem;
+  padding-block: 2.5rem;
+  color: var(--muted);
+}
+
+.state .button {
+  margin-top: 1rem;
+}
+
+.message {
+  display: flex;
+  gap: 0.625rem;
+  max-width: 46rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.message .icon {
+  margin-top: 0.125rem;
+}
+
+.message.caution {
+  background: var(--caution-soft);
+}
+
+.message.caution .icon {
+  color: var(--caution);
+}
+
+.message.danger {
+  background: var(--danger-soft);
+}
+
+.message.danger .icon {
+  color: var(--danger);
+}
+
+.message.ok {
+  background: var(--ok-soft);
+}
+
+.message.ok .icon {
+  color: var(--ok);
+}
+
+/* ------------------------------------------------------------------ dialogs */
+
+dialog {
+  width: min(50rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-panel);
+  background: var(--raised);
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.6);
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgb(8 10 13 / 0.72);
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: appear var(--calm) var(--ease);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+.dialog-head {
+  padding: 1.375rem 1.5rem 0.75rem;
+}
+
+.dialog-head p {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+
+.dialog-body {
+  flex: 1;
+  padding: 0 1.5rem 1rem;
+  overflow: auto;
+}
+
+.dialog-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.625rem 1rem;
+  padding: 0.875rem 1.5rem;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.dialog-foot .small {
+  flex: 1 1 14rem;
+  color: var(--muted);
+}
+
+.dialog-foot.wide .small {
+  flex-basis: 100%;
+}
+
+.review-item {
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.review-item > p {
+  margin-top: 0.25rem;
+}
+
+.review-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem 1rem;
+}
+
+.values {
+  width: 100%;
+  margin-top: 0.625rem;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+
+.values th {
+  padding: 0.25rem 0.75rem 0.25rem 0;
+  color: var(--muted);
+  font-weight: 400;
+  text-align: left;
+}
+
+.values td {
+  padding: 0.375rem 0.75rem 0.375rem 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+.values td + td {
+  min-width: 5rem;
+  font-family: var(--code);
+}
+
+.values .new {
+  color: var(--accent);
+}
+
+.agree {
+  display: flex;
+  gap: 0.625rem;
+  margin-top: 0.75rem;
+  cursor: pointer;
+}
+
+.agree small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.notice-list {
+  display: grid;
+  gap: 0.625rem;
+  margin-block: 1rem;
+}
+
+.notice-list li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.notice-list .icon {
+  margin-top: 0.125rem;
+  color: var(--caution);
+}
+
+.notice-duty {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius);
+  background: var(--sunken);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+@media (max-width: 48rem) {
+  .setting {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+  }
+
+  .setting.plain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .setting > .buttons {
+    grid-column: -2 / -1;
+    margin-top: 0.625rem;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts dd {
+    margin-bottom: 0.375rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .nav a[aria-current]::before,
+  .track i {
+    background: Highlight;
+  }
+
+  .badge {
+    border-color: currentcolor !important;
+  }
+}

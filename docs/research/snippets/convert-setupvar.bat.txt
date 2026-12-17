@@ -1,0 +1,35 @@
+:: NOT VALIDATED. Do not run this. Kept as a research note, see ../topics.md#hidden-bios-values-with-setup_var
+
+@echo off
+setlocal enabledelayedexpansion
+
+if "%~1"=="" (
+    echo Usage: convert_setupvar.bat input.txt output.txt
+    exit /b
+)
+
+set input=%~1
+set output=%~2
+
+if "%output%"=="" set output=converted_%input%
+
+> "%output%" echo.
+
+for /f "usebackq delims=" %%i in ("%input%") do (
+    set line=%%i
+
+    echo !line! | findstr /i "setup_var.efi" >nul
+    if errorlevel 1 (
+        rem If not a setup_var line, copy as-is
+        echo !line!>>"%output%"
+    ) else (
+        for /f "tokens=1,2,3 delims= " %%a in ("!line!") do (
+            set offset=%%b
+            set value=%%c
+            echo setup_var.efi Setup:!offset!=!value!>>"%output%"
+        )
+    )
+)
+
+echo Done! Converted script saved as: %output%
+endlocal

@@ -1,0 +1,101 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+# Actions are pinned to a commit, so that a changed tag cannot slip foreign code in
+jobs:
+  python:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2022, python: "3.12" }
+          - { os: windows-2025, python: "3.14" }
+          - { os: windows-11-arm, python: "3.14" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Tests
+        run: python -X utf8 -m unittest discover -s tests
+
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Ruff
+        run: |
+          python -m pip install --disable-pip-version-check ruff==0.17.6
+          ruff check .
+          ruff format --check .
+
+  window:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Browser tests in Edge
+        working-directory: tests/ui
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts
+          npm test
+
+  installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Build
+        run: python tools/build.py --repository ${{ github.repository }}
+      - name: Install, look around, remove
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = (Get-Item dist\ruhepuls-*.zip).FullName
+          powershell -ExecutionPolicy Bypass -File dist\install.ps1 -Source $zip -Yes -NoStart
+          if ($LASTEXITCODE) { exit 1 }
+          $command = "$env:LOCALAPPDATA\Microsoft\WindowsApps\ruhepuls.cmd"
+          foreach ($what in '--version', 'info', 'health', 'list') {
+              Write-Host "--- ruhepuls $what"
+              & $command $what
+              if ($LASTEXITCODE) { exit 1 }
+          }
+          $folder = "$env:LOCALAPPDATA\Programs\Ruhepuls"
+          powershell -ExecutionPolicy Bypass -File "$folder\app\uninstall.ps1" -Yes -RemoveData
+          foreach ($place in $folder, $command, "$env:LOCALAPPDATA\Ruhepuls") {
+              if (Test-Path $place) { Write-Host "left behind: $place"; exit 1 }
+          }

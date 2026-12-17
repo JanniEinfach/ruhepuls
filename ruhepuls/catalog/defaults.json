@@ -1,0 +1,82 @@
+[
+  {"id": "cpu-mitigations", "group": "security", "security": true, "level": "recommended", "values": [
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management", "name": "FeatureSettingsOverride", "flag": {"equals": [1, 2, 3]}, "default": null},
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management", "name": "FeatureSettingsOverrideMask", "with": true, "default": null}],
+    "sources": ["https://support.microsoft.com/topic/2f965763-00e2-8f98-b632-0d96f30c8c8e"]},
+  {"id": "exploit-protection", "group": "security", "security": true, "level": "recommended", "values": [
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management", "name": "EnableCfg", "flag": {"equals": [0]}, "default": null},
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel", "name": "DisableExceptionChainValidation", "flag": {"equals": [1]}, "default": null},
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel", "name": "KernelSEHOPEnabled", "flag": {"equals": [0]}, "default": null},
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel", "name": "MitigationOptions", "flag": {"pattern": "^2{16,}$"}, "default": null},
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager", "name": "ProtectionMode", "flag": {"equals": [0]}, "default": {"type": "dword", "data": 1}}],
+    "sources": ["https://learn.microsoft.com/defender-endpoint/exploit-protection-reference"]},
+  {"id": "vbs-policy", "group": "security", "security": true, "level": "optional", "values": [
+    {"root": "HKLM", "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceGuard", "name": "EnableVirtualizationBasedSecurity", "flag": {"equals": [0]}, "default": null},
+    {"root": "HKLM", "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceGuard", "name": "HVCIMATRequired", "flag": {"equals": [0]}, "default": null}],
+    "sources": ["https://learn.microsoft.com/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity"]},
+  {"id": "dma-lock", "group": "security", "security": true, "level": "recommended", "values": [
+    {"root": "HKLM", "path": "SOFTWARE\\Policies\\Microsoft\\FVE", "name": "DisableExternalDMAUnderLock", "flag": {"equals": [0]}, "default": null}],
+    "sources": ["https://learn.microsoft.com/windows/security/hardware-security/kernel-dma-protection-for-thunderbolt"]},
+  {"id": "updates-blocked", "group": "security", "security": true, "level": "recommended", "restart": "none", "values": [
+    {"root": "HKLM", "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU", "name": "NoAutoUpdate", "flag": {"equals": [1]}, "default": null}],
+    "sources": ["https://learn.microsoft.com/windows/deployment/update/waas-wu-settings"]},
+  {"id": "uac-silent", "group": "security", "security": true, "level": "optional", "values": [
+    {"root": "HKLM", "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System", "name": "EnableLUA", "flag": {"equals": [0]}, "default": {"type": "dword", "data": 1}},
+    {"root": "HKLM", "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System", "name": "ConsentPromptBehaviorAdmin", "flag": {"equals": [0]}, "default": {"type": "dword", "data": 5}}],
+    "sources": ["https://learn.microsoft.com/windows/security/application-security/application-control/user-account-control/settings-and-configuration"]},
+  {"id": "tcp-window", "group": "network", "level": "recommended", "restart": "none", "tcp": true,
+    "sources": ["https://learn.microsoft.com/windows-server/networking/technologies/network-subsystem/net-sub-performance-tuning-nics"]},
+  {"id": "media-scheduler", "group": "scheduler", "level": "optional", "values": [
+    {"root": "HKLM", "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "name": "SystemResponsiveness", "flag": {"not": [20]}, "default": {"type": "dword", "data": 20}},
+    {"root": "HKLM", "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "name": "NetworkThrottlingIndex", "flag": {"not": [10]}, "default": {"type": "dword", "data": 10}},
+    {"root": "HKLM", "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "name": "AlwaysOn", "flag": {"present": true}, "default": null},
+    {"root": "HKLM", "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "name": "NoLazyMode", "flag": {"present": true}, "default": null}],
+    "sources": ["https://learn.microsoft.com/windows/win32/procthread/multimedia-class-scheduler-service"]},
+  {"id": "media-service", "group": "services", "level": "recommended", "values": [
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Services\\MMCSS", "name": "Start", "flag": {"equals": [4]}, "default": {"type": "dword", "data": 2}}],
+    "sources": ["https://learn.microsoft.com/windows/win32/procthread/multimedia-class-scheduler-service"]},
+  {"id": "background-moderator", "group": "services", "level": "recommended", "values": [
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Services\\bam", "name": "Start", "flag": {"equals": [4]}, "default": {"type": "dword", "data": 1}}],
+    "sources": []},
+  {"id": "timer-global", "group": "scheduler", "level": "optional", "values": [
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel", "name": "GlobalTimerResolutionRequests", "flag": {"present": true}, "default": null}],
+    "sources": ["https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timebeginperiod"]},
+  {"id": "foreground-boost", "group": "scheduler", "level": "optional", "restart": "none", "values": [
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\PriorityControl", "name": "Win32PrioritySeparation", "flag": {"not": [2, 38]}, "default": {"type": "dword", "data": 2}}],
+    "sources": []},
+  {"id": "memory-manager", "group": "memory", "level": "optional", "values": [
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management", "name": "DisablePagingExecutive", "flag": {"equals": [1]}, "default": {"type": "dword", "data": 0}},
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management", "name": "LargeSystemCache", "flag": {"equals": [1]}, "default": {"type": "dword", "data": 0}},
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management", "name": "DisablePageCombining", "flag": {"equals": [1]}, "default": null}],
+    "sources": []},
+  {"id": "pagefile-missing", "group": "memory", "level": "recommended", "values": [
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management", "name": "PagingFiles", "flag": {"empty": true}, "default": {"type": "multi", "data": ["?:\\pagefile.sys"]}}],
+    "sources": ["https://learn.microsoft.com/troubleshoot/windows-client/performance/introduction-to-the-page-file"]},
+  {"id": "prefetch", "group": "memory", "level": "optional", "values": [
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters", "name": "EnablePrefetcher", "flag": {"not": [3]}, "default": {"type": "dword", "data": 3}}],
+    "sources": []},
+  {"id": "sysmain", "group": "services", "level": "optional", "values": [
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Services\\SysMain", "name": "Start", "flag": {"equals": [4]}, "default": {"type": "dword", "data": 2}}],
+    "sources": []},
+  {"id": "search-index", "group": "services", "level": "optional", "values": [
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Services\\WSearch", "name": "Start", "flag": {"equals": [4]}, "default": {"type": "dword", "data": 2}}],
+    "sources": []},
+  {"id": "xbox-services", "group": "services", "level": "optional", "restart": "none", "values": [
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Services\\XblAuthManager", "name": "Start", "flag": {"equals": [4]}, "default": {"type": "dword", "data": 3}},
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Services\\XblGameSave", "name": "Start", "flag": {"equals": [4]}, "default": {"type": "dword", "data": 3}},
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Services\\XboxNetApiSvc", "name": "Start", "flag": {"equals": [4]}, "default": {"type": "dword", "data": 3}}],
+    "sources": []},
+  {"id": "power-throttling", "group": "power", "level": "optional", "values": [
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling", "name": "PowerThrottlingOff", "flag": {"equals": [1]}, "default": null}],
+    "sources": ["https://learn.microsoft.com/windows/win32/procthread/quality-of-service"]},
+  {"id": "gpu-timeout", "group": "graphics", "level": "recommended", "values": [
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers", "name": "TdrLevel", "flag": {"present": true}, "default": null},
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers", "name": "TdrDelay", "flag": {"present": true}, "default": null},
+    {"root": "HKLM", "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers", "name": "TdrDdiDelay", "flag": {"present": true}, "default": null}],
+    "sources": ["https://learn.microsoft.com/windows-hardware/drivers/display/tdr-registry-keys"]},
+  {"id": "fullscreen-behaviour", "group": "graphics", "level": "optional", "restart": "none", "values": [
+    {"root": "HKCU", "path": "System\\GameConfigStore", "name": "GameDVR_FSEBehaviorMode", "flag": {"equals": [2]}, "default": {"type": "dword", "data": 0}},
+    {"root": "HKCU", "path": "System\\GameConfigStore", "name": "GameDVR_HonorUserFSEBehaviorMode", "flag": {"equals": [1]}, "default": {"type": "dword", "data": 0}},
+    {"root": "HKCU", "path": "System\\GameConfigStore", "name": "GameDVR_DXGIHonorFSEWindowsCompatible", "flag": {"equals": [1]}, "default": {"type": "dword", "data": 0}}],
+    "sources": ["https://devblogs.microsoft.com/directx/demystifying-full-screen-optimizations/"]}
+]

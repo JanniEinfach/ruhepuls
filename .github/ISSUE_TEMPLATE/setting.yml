@@ -1,0 +1,32 @@
+name: Suggest a setting
+description: A setting Ruhepuls should know
+labels: [setting]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Which setting?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Documentation
+      description: By the maker of Windows, the driver or the hardware. Without it the setting cannot go in.
+    validations:
+      required: true
+  - type: textarea
+    id: catch
+    attributes:
+      label: What is the catch, and how does one get back?
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: On which PCs does it make sense, and on which not?
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Measurements before and after
+      description: At least three runs each, with the tool you used.

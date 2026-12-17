@@ -1,0 +1,26 @@
+name: Something does not work
+description: An error, a wrong reading or an unexpected effect
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be repeated?
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: "My PC → Copy report. It contains no names, paths or serial numbers. Read it before you paste it."
+      render: json
+  - type: textarea
+    id: log
+    attributes:
+      label: End of error.log
+      description: "Settings → Open data folder. Remove your user name from paths."
+      render: text

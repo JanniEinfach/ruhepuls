@@ -1,0 +1,7 @@
+:: NOT VALIDATED. Do not run this. Kept as a research note, see ../topics.md#mmcss
+
+@echo off
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\MMCSS" /v "Start" /t REG_DWORD /d "4" /f
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\bam" /v "Start" /t REG_DWORD /d "4" /f
+
+pause

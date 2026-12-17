@@ -1,0 +1,11 @@
+{
+  "name": "ruhepuls-ui-tests",
+  "private": true,
+  "description": "Browser tests of the window. The program itself needs no packages.",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 ui.test.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.63.0"
+  }
+}

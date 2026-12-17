@@ -1,0 +1,69 @@
+{
+  "common": {
+    "format": 1, "at": 1.0, "errors": {}, "battery": [], "audio": [], "screens": [], "monitors": [],
+    "os": {"caption": "Microsoft Windows 11 Pro", "build": 26200, "ubr": 1, "release": "25H2", "edition": "Professional", "arch": "64-bit", "boot": "2026-12-01T08:00:00.1234567Z", "pagefile": [{"path": "C:\\pagefile.sys", "mb": 8192}]},
+    "computer": {"maker": "Example", "model": "Desktop", "type": 1, "chassis": [3], "memory": 34359738368, "hypervisor": true, "domain": false},
+    "board": {"maker": "Example", "model": "Board"}, "bios": {"maker": "Example", "version": "1.0", "date": "2025-01-01"},
+    "core_classes": [{"class": 0, "cores": 8}], "microcode": null, "nvidia": [], "gpu_scheduling": [],
+    "power": {"plan": "381b4222-f694-41f0-9685-ff5bb260df2e", "plan_name": "Balanced", "plans": {"381b4222-f694-41f0-9685-ff5bb260df2e": "Balanced", "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c": "High performance", "a1841308-3541-4fab-bc81-f71556f20b4a": "Power saver"}, "aspm": 1, "usb_suspend": 1},
+    "disks": [{"name": "Example SSD", "media": "SSD", "bus": "NVMe", "health": "Healthy", "bytes": 1000000000000, "system": true}],
+    "volumes": [{"letter": "C", "label": "", "fs": "NTFS", "bytes": 1000000000000, "free": 400000000000}],
+    "adapters": [], "uplink": null, "tcp": {"autotuning": "Normal", "rss": "Enabled", "rsc": "Enabled", "chimney": "Disabled"}, "delivery": {"mode": "Lan"},
+    "security": {"vbs": 2, "running": [2], "configured": [2], "secure_boot": 1, "antivirus": [{"name": "Windows Defender", "active": true}]},
+    "updates": {"reboot": false, "latest": "2026-12-09"},
+    "events": {"since": "2026-11-16T00:00:00Z", "sudden_off": {"count": 0}, "bluescreen": {"count": 0}, "hardware": {"count": 0}, "display_reset": {"count": 0}, "disk": {"count": 0}}
+  },
+  "amd_gamer": {
+    "cpu": [{"name": "AMD Ryzen 7 5700X3D 8-Core Processor", "maker": "AuthenticAMD", "cores": 8, "threads": 16, "about": "AMD64 Family 25 Model 33 Stepping 2"}],
+    "ram": {"slots": 4, "modules": [{"bytes": 17179869184, "mts": 3600, "running_mts": 3600, "slot": "DIMM 1", "bank": "P0 CHANNEL A", "part": "F4-4000C18-16GVK", "type": 26}, {"bytes": 17179869184, "mts": 3600, "running_mts": 3600, "slot": "DIMM 1", "bank": "P0 CHANNEL B", "part": "F4-4000C18-16GVK", "type": 26}]},
+    "gpus": [{"name": "NVIDIA GeForce RTX 3070 Ti", "maker": "NVIDIA", "driver": "32.0.16.1714", "driver_date": "2026-09-17", "pnp": "PCI\\VEN_10DE&DEV_2482", "memory": 8589934592, "active": true}],
+    "nvidia": [{"name": "NVIDIA GeForce RTX 3070 Ti", "memory.total": 8192, "bar1_mb": 8192, "pcie.link.width.current": 16, "pcie.link.width.max": 16}],
+    "gpu_scheduling": [{"name": "NVIDIA GeForce RTX 3070 Ti", "supported": true, "enabled": false}],
+    "screens": [{"id": "\\\\.\\DISPLAY1", "monitor_id": "\\\\?\\DISPLAY#ABC1234#5&1&0&UID1#{guid}", "gpu": "x", "primary": true, "width": 2560, "height": 1440, "hz": 60, "max_hz": 165, "rates": [60, 120, 165], "edid": {"name": "Example 27"}}],
+    "adapters": [{"id": "{11111111-2222-3333-4444-555555555555}", "name": "Ethernet", "model": "Example GbE", "up": true, "bps": 100000000, "medium": 14, "pnp": "PCI\\VEN_1", "props": [
+      {"key": "*SpeedDuplex", "label": "Speed & Duplex", "value": "0", "shown": "Auto Negotiation", "default": "0", "valid": ["0", "6"], "valid_shown": ["Auto Negotiation", "1.0 Gbps Full Duplex"]},
+      {"key": "*InterruptModeration", "label": "Interrupt Moderation", "value": "1", "shown": "Enabled", "default": "1", "valid": ["0", "1"], "valid_shown": ["Disabled", "Enabled"]},
+      {"key": "*EEE", "label": "Energy Efficient Ethernet", "value": "1", "shown": "Enabled", "default": "1", "valid": ["0", "1"], "valid_shown": ["Disabled", "Enabled"]},
+      {"key": "*RSS", "label": "Receive Side Scaling", "value": "0", "shown": "Disabled", "default": "1", "valid": ["0", "1"], "valid_shown": ["Disabled", "Enabled"]},
+      {"key": "*LsoV2IPv4", "label": "Large Send Offload V2 (IPv4)", "value": "0", "shown": "Disabled", "default": "1", "valid": ["0", "1"], "valid_shown": ["Disabled", "Enabled"]},
+      {"key": "*WakeOnMagicPacket", "label": "Wake on Magic Packet", "value": "0", "shown": "Disabled", "default": "1", "valid": ["0", "1"], "valid_shown": ["Disabled", "Enabled"]}]}]
+  },
+  "intel_hybrid": {
+    "cpu": [{"name": "Intel(R) Core(TM) i7-14700K", "maker": "GenuineIntel", "cores": 20, "threads": 28, "about": "Intel64 Family 6 Model 183 Stepping 1"}],
+    "core_classes": [{"class": 0, "cores": 12}, {"class": 1, "cores": 8}], "microcode": 290,
+    "ram": {"slots": 4, "modules": [{"bytes": 17179869184, "mts": 4800, "running_mts": 4800, "slot": "Controller0-DIMM_A2", "bank": "BANK 0", "part": "CMK32GX5M2B6000C36", "type": 34}, {"bytes": 17179869184, "mts": 4800, "running_mts": 4800, "slot": "Controller1-DIMM_B2", "bank": "BANK 2", "part": "CMK32GX5M2B6000C36", "type": 34}]},
+    "gpus": [{"name": "NVIDIA GeForce RTX 4080 SUPER", "maker": "NVIDIA", "driver": "32.0.16.2147", "driver_date": "2026-12-01", "pnp": "PCI\\VEN_10DE&DEV_2702", "memory": 17179869184, "active": true}, {"name": "Intel(R) UHD Graphics 770", "maker": "Intel", "driver": "32.0.101.1", "pnp": "PCI\\VEN_8086&DEV_A780", "active": false}],
+    "nvidia": [{"name": "NVIDIA GeForce RTX 4080 SUPER", "memory.total": 16376, "bar1_mb": 256, "pcie.link.width.current": 8, "pcie.link.width.max": 16}],
+    "gpu_scheduling": [{"name": "NVIDIA GeForce RTX 4080 SUPER", "supported": true, "enabled": false}]
+  },
+  "two_die_x3d": {
+    "cpu": [{"name": "AMD Ryzen 9 9950X3D 16-Core Processor", "maker": "AuthenticAMD", "cores": 16, "threads": 32, "about": "AMD64 Family 26 Model 68 Stepping 0"}],
+    "ram": {"slots": 4, "modules": [{"bytes": 34359738368, "mts": 6400, "running_mts": 6000, "slot": "DIMM 1", "bank": "P0 CHANNEL A", "part": "F5-6400J3239G32G", "type": 34}, {"bytes": 34359738368, "mts": 6400, "running_mts": 6000, "slot": "DIMM 1", "bank": "P0 CHANNEL B", "part": "F5-6400J3239G32G", "type": 34}]},
+    "gpus": [{"name": "AMD Radeon RX 9070 XT", "maker": "Advanced Micro Devices, Inc.", "driver": "32.0.21025.1", "pnp": "PCI\\VEN_1002&DEV_7550", "active": true}],
+    "gpu_scheduling": [{"name": "AMD Radeon RX 9070 XT", "supported": true, "enabled": true}],
+    "power": {"plan": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c", "plan_name": "High performance", "plans": {"381b4222-f694-41f0-9685-ff5bb260df2e": "Balanced", "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c": "High performance"}, "aspm": 0, "usb_suspend": 0}
+  },
+  "office_laptop": {
+    "os": {"caption": "Microsoft Windows 10 Home", "build": 19045, "ubr": 1, "release": "22H2", "edition": "Core", "arch": "64-bit", "boot": "2026-12-10T08:00:00Z", "pagefile": []},
+    "computer": {"maker": "HP", "model": "255 G9", "type": 2, "chassis": [10], "memory": 8589934592, "hypervisor": false, "domain": false},
+    "battery": [{"status": 2, "charge": 80}],
+    "cpu": [{"name": "AMD Ryzen 5 5625U with Radeon Graphics", "maker": "AuthenticAMD", "cores": 6, "threads": 12, "about": "AMD64 Family 25 Model 80 Stepping 0"}],
+    "ram": {"slots": 2, "modules": [{"bytes": 8589934592, "mts": 3200, "running_mts": 3200, "slot": "Bottom-Slot 1(left)", "bank": "P0 CHANNEL A", "part": "M471A1K43EB1-CWE", "type": 26}]},
+    "gpus": [{"name": "AMD Radeon(TM) Graphics", "maker": "Advanced Micro Devices, Inc.", "driver": "31.0.1.1", "pnp": "PCI\\VEN_1002&DEV_15E7", "active": true}],
+    "gpu_scheduling": [{"name": "AMD Radeon(TM) Graphics", "supported": false, "enabled": false}],
+    "adapters": [{"id": "{66666666-2222-3333-4444-555555555555}", "name": "WLAN", "model": "Example Wi-Fi", "up": true, "bps": 433000000, "medium": 9, "pnp": "PCI\\VEN_2", "props": []}],
+    "volumes": [{"letter": "C", "label": "", "fs": "NTFS", "bytes": 250000000000, "free": 8000000000}]
+  },
+  "virtual_machine": {
+    "computer": {"maker": "Microsoft Corporation", "model": "Virtual Machine", "type": 1, "chassis": [3], "memory": 4294967296, "hypervisor": true, "domain": false},
+    "cpu": [{"name": "Intel(R) Xeon(R) Platinum", "maker": "GenuineIntel", "cores": 2, "threads": 2, "about": "Intel64 Family 6 Model 85 Stepping 7"}],
+    "ram": null,
+    "gpus": [{"name": "Microsoft Hyper-V Video", "maker": "Microsoft", "driver": "10.0.26100.1", "pnp": "VMBUS\\{DA0A7802-E377-4AAC-8E77-0558EB1073F8}", "active": true}],
+    "disks": null, "events": null, "security": null, "adapters": null, "power": null, "tcp": null, "delivery": null, "updates": null, "volumes": null
+  },
+  "nothing": {
+    "os": null, "computer": null, "board": null, "bios": null, "cpu": null, "ram": null, "gpus": null, "screens": null, "monitors": null, "disks": null, "volumes": null, "adapters": null,
+    "uplink": null, "tcp": null, "delivery": null, "audio": null, "security": null, "updates": null, "events": null, "power": null, "battery": null, "core_classes": null, "nvidia": null, "gpu_scheduling": null,
+    "errors": {"machine": "blocked by policy"}
+  }
+}

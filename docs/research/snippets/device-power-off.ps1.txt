@@ -1,0 +1,20 @@
+# NOT VALIDATED. Do not run this. Kept as a research note, see ../topics.md#power-saving-of-all-devices
+
+$id = [Security.Principal.WindowsIdentity]::GetCurrent()
+if (-not ([Security.Principal.WindowsPrincipal]$id).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    Start-Process powershell.exe -Verb RunAs -ArgumentList @(
+        '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$($MyInvocation.MyCommand.Path)`""
+    )
+    exit
+}
+
+try {
+    Get-CimInstance -Namespace root\wmi -ClassName MSPower_DeviceEnable -ErrorAction Stop |
+        Where-Object Enable |
+        ForEach-Object { Set-CimInstance -InputObject $_ -Property @{ Enable = $false } -ErrorAction Stop }
+}
+catch {
+    Write-Host $_.Exception.Message -ForegroundColor Red
+}
+
+Read-Host "Done. Press Enter to close"

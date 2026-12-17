@@ -1,0 +1,13 @@
+# Own data of a portable copy
+/data/
+/dist/
+*.local.md
+
+__pycache__/
+*.py[cod]
+.coverage
+.coverage.*
+htmlcov/
+.ruff_cache/
+node_modules/
+package-lock.json
